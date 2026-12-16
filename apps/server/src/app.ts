@@ -1,0 +1,30 @@
+import express, {
+  type NextFunction,
+  type Request,
+  type Response,
+} from "express";
+import { healthRouter } from "./modules/health/health.routes.js";
+
+export function createApp() {
+  const app = express();
+
+  app.disable("x-powered-by");
+  app.use(express.json());
+
+  app.use("/api", healthRouter);
+
+  // Unknown API routes return JSON instead of an HTML page.
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Not found" });
+  });
+
+  // Central error handler - Express 5 forwards rejected promises from async handlers here.
+  app.use(
+    (error: unknown, _req: Request, res: Response, _next: NextFunction) => {
+      console.error(error);
+      res.status(500).json({ error: "Internal server error" });
+    },
+  );
+
+  return app;
+}
