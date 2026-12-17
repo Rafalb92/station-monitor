@@ -1,0 +1,58 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// One of the three tracked process variables (current state).
+model Variable {
+  key                String   @id
+  label              String
+  unit               String
+  min                Float
+  max                Float
+  step               Float
+  value              Float
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  updatedByStationId Int?     @map("updated_by_station_id")
+
+  updatedByStation Station?         @relation(fields: [updatedByStationId], references: [id])
+  changes          VariableChange[]
+
+  @@map("variables")
+}
+
+/// A workstation identified by the number in the URL (/stacja/:nr).
+model Station {
+  id         Int      @id
+  name       String?
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+
+  changes          VariableChange[]
+  updatedVariables Variable[]
+
+  @@map("stations")
+}
+
+/// Audit log - every accepted change made by a station.
+model VariableChange {
+  id          Int      @id @default(autoincrement())
+  variableKey String   @map("variable_key")
+  oldValue    Float    @map("old_value")
+  newValue    Float    @map("new_value")
+  stationId   Int      @map("station_id")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  variable Variable @relation(fields: [variableKey], references: [key])
+  station  Station  @relation(fields: [stationId], references: [id])
+
+  @@index([variableKey, createdAt])
+  @@index([stationId, createdAt])
+  @@map("variable_changes")
+}

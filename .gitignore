@@ -5,3 +5,6 @@ coverage/
 .env
 .env.*
 !.env.example
+
+# Generated Prisma Client (recreated by `prisma generate`)
+apps/server/src/generated/
