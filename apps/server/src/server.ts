@@ -2,11 +2,13 @@ import http from "node:http";
 import { createApp } from "./app.js";
 import { env } from "./config/env.js";
 import { prisma } from "./db/prisma.js";
+import { createSocketServer } from "./realtime/socket.js";
 
 const app = createApp();
 
-// A plain HTTP server so Socket.IO can attach to the same port later.
+// One HTTP server shared by Express (REST) and Socket.IO (realtime).
 const server = http.createServer(app);
+const io = createSocketServer(server);
 
 server.listen(env.PORT, env.HOST, () => {
   console.log(
@@ -18,7 +20,8 @@ server.listen(env.PORT, env.HOST, () => {
 function shutdown(signal: NodeJS.Signals) {
   console.log(`${signal} received, shutting down...`);
 
-  server.close(async () => {
+  // Closes all socket connections and the underlying HTTP server.
+  void io.close(async () => {
     await prisma.$disconnect();
     process.exit(0);
   });

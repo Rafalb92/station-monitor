@@ -1,13 +1,6 @@
 import type { VariableUpdateInput } from "./schemas.js";
 import type { VariableChangeDto, VariableDto } from "./types.js";
 
-export type ClientRole = "station" | "dashboard";
-
-export interface HandshakeAuth {
-  role: ClientRole;
-  stationId?: number;
-}
-
 export interface ErrorPayload {
   code: string;
   message: string;

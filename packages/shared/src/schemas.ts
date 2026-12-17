@@ -18,3 +18,12 @@ export const variableUpdateSchema = z.object({
 });
 
 export type VariableUpdateInput = z.infer<typeof variableUpdateSchema>;
+
+// Every socket client must identify itself when connecting.
+export const handshakeAuthSchema = z.discriminatedUnion("role", [
+  z.object({ role: z.literal("station"), stationId: stationIdSchema }),
+  z.object({ role: z.literal("dashboard") }),
+]);
+
+export type HandshakeAuth = z.infer<typeof handshakeAuthSchema>;
+export type ClientRole = HandshakeAuth["role"];
