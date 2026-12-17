@@ -15,7 +15,22 @@ const timeFormatter = new Intl.DateTimeFormat("pl-PL", {
   second: "2-digit",
 });
 
+const dateTimeFormatter = new Intl.DateTimeFormat("pl-PL", {
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
+
 /** Server sends UTC ISO strings, the browser shows local (Polish) time. */
 export function formatTime(isoDate: string): string {
   return timeFormatter.format(new Date(isoDate));
+}
+
+/** Time only for today, date and time for older entries. */
+export function formatDateTime(isoDate: string): string {
+  const date = new Date(isoDate);
+  const isToday = date.toDateString() === new Date().toDateString();
+  return isToday ? timeFormatter.format(date) : dateTimeFormatter.format(date);
 }

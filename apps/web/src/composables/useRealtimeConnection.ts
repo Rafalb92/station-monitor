@@ -14,7 +14,10 @@ export type ConnectionStatus =
   | "rejected";
 
 interface RealtimeOptions {
+  /** Called after every (re)connect - reload page-specific data here. */
+  onConnect?: () => void;
   onVariableChanged?: (event: VariableChangedEvent) => void;
+  onPresenceChanged?: (stationIds: number[]) => void;
 }
 
 const ACK_TIMEOUT_MS = 5000;
@@ -36,6 +39,7 @@ export function useRealtimeConnection(
       status.value = "connected";
       // Events missed while offline are recovered by reloading the current state.
       void store.loadSnapshot();
+      options.onConnect?.();
     });
 
     connection.on("disconnect", () => {
@@ -54,6 +58,7 @@ export function useRealtimeConnection(
 
     connection.on("stations:presence", (stationIds) => {
       onlineStationIds.value = stationIds;
+      options.onPresenceChanged?.(stationIds);
     });
 
     socket.value = connection;

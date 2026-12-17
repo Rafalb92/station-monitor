@@ -52,7 +52,8 @@ model VariableChange {
   variable Variable @relation(fields: [variableKey], references: [key])
   station  Station  @relation(fields: [stationId], references: [id])
 
-  @@index([variableKey, createdAt])
-  @@index([stationId, createdAt])
+  // History is filtered by variable or station and paged by id (newest first).
+  @@index([variableKey, id])
+  @@index([stationId, id])
   @@map("variable_changes")
 }

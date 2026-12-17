@@ -52,6 +52,14 @@ async function broadcastPresence(io: AppServer) {
   );
 }
 
+async function touchStation(stationId: number) {
+  try {
+    await stationsRepository.touch(prisma, stationId);
+  } catch (error) {
+    console.error("Failed to update station activity", error);
+  }
+}
+
 export function createSocketServer(httpServer: HttpServer): AppServer {
   const io: AppServer = new Server(httpServer);
 
@@ -72,19 +80,15 @@ export function createSocketServer(httpServer: HttpServer): AppServer {
     const { data } = socket;
 
     if (data.role === "station") {
+      const { stationId } = data;
       void socket.join(ROOMS.stations);
 
-      stationsRepository
-        .touch(prisma, data.stationId)
-        .catch((error: unknown) =>
-          console.error("Failed to register station", error),
-        );
-
-      void broadcastPresence(io);
+      // Register first, then notify dashboards so they can read the fresh station list.
+      void touchStation(stationId).then(() => broadcastPresence(io));
 
       // By the time 'disconnect' fires the socket has already left its rooms.
       socket.on("disconnect", () => {
-        void broadcastPresence(io);
+        void touchStation(stationId).then(() => broadcastPresence(io));
       });
     } else {
       void socket.join(ROOMS.dashboards);

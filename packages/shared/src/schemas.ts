@@ -27,3 +27,21 @@ export const handshakeAuthSchema = z.discriminatedUnion("role", [
 
 export type HandshakeAuth = z.infer<typeof handshakeAuthSchema>;
 export type ClientRole = HandshakeAuth["role"];
+
+export const HISTORY_LIMIT_DEFAULT = 100;
+export const HISTORY_LIMIT_MAX = 500;
+
+// Query string of GET /api/history - every value arrives as text and is coerced.
+export const historyQuerySchema = z.object({
+  variable: variableKeySchema.optional(),
+  station: stationIdSchema.optional(),
+  limit: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(HISTORY_LIMIT_MAX)
+    .default(HISTORY_LIMIT_DEFAULT),
+  before: z.coerce.number().int().positive().optional(),
+});
+
+export type HistoryQuery = z.infer<typeof historyQuerySchema>;

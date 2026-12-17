@@ -20,3 +20,16 @@ export interface VariableChangeDto {
   stationId: number;
   createdAt: string;
 }
+
+/** One page of the change history, newest first. */
+export interface HistoryPage {
+  items: VariableChangeDto[];
+  /** Pass as `before` to get the next (older) page; null when there is nothing more. */
+  nextCursor: number | null;
+}
+
+export interface StationDto {
+  id: number;
+  name: string | null;
+  lastSeenAt: string;
+}
