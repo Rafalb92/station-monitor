@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "build:shared": "pnpm --filter @station-monitor/shared build",
+    "dev": "pnpm build:shared && pnpm --parallel --filter @station-monitor/server --filter @station-monitor/web dev",
     "dev:server": "pnpm build:shared && pnpm --filter @station-monitor/server dev",
+    "dev:web": "pnpm build:shared && pnpm --filter @station-monitor/web dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm build:shared && pnpm -r typecheck",
     "db:up": "docker compose up -d",
