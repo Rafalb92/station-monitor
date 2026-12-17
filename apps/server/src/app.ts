@@ -4,6 +4,7 @@ import express, {
   type Response,
 } from "express";
 import { healthRouter } from "./modules/health/health.routes.js";
+import { variablesRouter } from "./modules/variables/variables.routes.js";
 
 export function createApp() {
   const app = express();
@@ -12,6 +13,7 @@ export function createApp() {
   app.use(express.json());
 
   app.use("/api", healthRouter);
+  app.use("/api", variablesRouter);
 
   // Unknown API routes return JSON instead of an HTML page.
   app.use("/api", (_req, res) => {

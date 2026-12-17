@@ -2,9 +2,10 @@
   "name": "station-monitor",
   "private": true,
   "scripts": {
-    "dev:server": "pnpm --filter @station-monitor/server dev",
+    "build:shared": "pnpm --filter @station-monitor/shared build",
+    "dev:server": "pnpm build:shared && pnpm --filter @station-monitor/server dev",
     "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "pnpm build:shared && pnpm -r typecheck",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:logs": "docker compose logs -f db",
