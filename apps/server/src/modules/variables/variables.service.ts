@@ -1,24 +1,14 @@
-import type {
-  VariableChangedEvent,
-  VariableDto,
-  VariableUpdateInput,
+import {
+  roundToStepPrecision,
+  type VariableChangedEvent,
+  type VariableDto,
+  type VariableUpdateInput,
 } from "@station-monitor/shared";
 import { NotFoundError, ValidationError } from "../../common/errors.js";
 import { prisma } from "../../db/prisma.js";
 import { stationsRepository } from "../stations/stations.repository.js";
 import { toVariableChangeDto, toVariableDto } from "./variables.mapper.js";
 import { variablesRepository } from "./variables.repository.js";
-
-/** Number of decimal places used by the step, e.g. 0.1 -> 1, 5 -> 0. */
-function decimalsOf(step: number): number {
-  const [, fraction = ""] = String(step).split(".");
-  return fraction.length;
-}
-
-/** Removes floating point noise such as 4.300000000000001. */
-function roundToStepPrecision(value: number, step: number): number {
-  return Number(value.toFixed(decimalsOf(step)));
-}
 
 export async function listVariables(): Promise<VariableDto[]> {
   const variables = await variablesRepository.findAll();
