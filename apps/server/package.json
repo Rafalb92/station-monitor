@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "start:prod": "prisma migrate deploy && node dist/server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "simulate": "tsx scripts/simulate.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",

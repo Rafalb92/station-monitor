@@ -9,6 +9,7 @@
     "build": "pnpm -r build",
     "start": "pnpm --filter @station-monitor/server start",
     "start:prod": "pnpm --filter @station-monitor/server start:prod",
+    "simulate": "pnpm --filter @station-monitor/server simulate",
     "typecheck": "pnpm build:shared && pnpm -r typecheck",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
