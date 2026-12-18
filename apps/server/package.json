@@ -9,6 +9,7 @@
     "start": "node dist/server.js",
     "start:prod": "prisma migrate deploy && node dist/server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
     "simulate": "tsx scripts/simulate.ts",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
@@ -35,6 +36,7 @@
     "prisma": "^7.10.1",
     "socket.io-client": "^4.8.4",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
