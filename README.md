@@ -10,6 +10,8 @@ Aplikacja webowa do zbierania trzech zmiennych procesowych ze stanowisk produkcy
 | Ekran stacji | `/stacja/:nr` (np. `/stacja/3`, numery 1–999) |
 | Dashboard | `/dashboard` |
 
+![Dashboard i ekrany stacji](docs/screenshot.png)
+
 > Najszybszy test: otwórz dwie stacje i dashboard w oknach obok siebie, a potem zmień wartość na jednej ze stacji. Na dashboardzie możesz też włączyć **symulację maszyn**, która przez 3 minuty sama zgłasza zmiany.
 
 ## Spis treści
