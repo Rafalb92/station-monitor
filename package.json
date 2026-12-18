@@ -7,6 +7,8 @@
     "dev:server": "pnpm build:shared && pnpm --filter @station-monitor/server dev",
     "dev:web": "pnpm build:shared && pnpm --filter @station-monitor/web dev",
     "build": "pnpm -r build",
+    "start": "pnpm --filter @station-monitor/server start",
+    "start:prod": "pnpm --filter @station-monitor/server start:prod",
     "typecheck": "pnpm build:shared && pnpm -r typecheck",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
