@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { isDemoMode } from '@/lib/config';
+
 const demoStations = [1, 2, 3];
 </script>
 
@@ -23,6 +25,10 @@ const demoStations = [1, 2, 3];
       <p class="mb-4 text-muted">
         Otwórz kilka stacji i dashboard w osobnych kartach lub oknach obok siebie, a potem zmień
         wartość na dowolnej stacji.
+        <template v-if="isDemoMode">
+          Na dashboardzie możesz też włączyć symulację maszyn, która przez kilka minut sama zgłasza
+          zmiany.
+        </template>
       </p>
 
       <div class="flex flex-wrap gap-3">

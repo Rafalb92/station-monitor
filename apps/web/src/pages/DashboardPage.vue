@@ -3,9 +3,12 @@ import { computed } from 'vue';
 import type { VariableChangeDto } from '@station-monitor/shared';
 import ConnectionBadge from '@/components/ConnectionBadge.vue';
 import DashboardVariableCard from '@/components/DashboardVariableCard.vue';
+import DemoSimulationButton from '@/components/DemoSimulationButton.vue';
 import HistoryTable from '@/components/HistoryTable.vue';
-import StationsOverview from '@/components/StationsOverview.vue';import VariableTrendChart from '@/components/VariableTrendChart.vue';
+import StationsOverview from '@/components/StationsOverview.vue';
+import VariableTrendChart from '@/components/VariableTrendChart.vue';
 import { useRealtimeConnection } from '@/composables/useRealtimeConnection';
+import { isDemoMode } from '@/lib/config';
 import { useHistoryStore } from '@/stores/history';
 import { useStationsStore } from '@/stores/stations';
 import { useVariablesStore } from '@/stores/variables';
@@ -41,6 +44,8 @@ const changesByVariable = computed(() => {
 });
 
 const loadError = computed(() => variablesStore.loadError ?? historyStore.loadError);
+
+const canSimulate = computed(() => status.value === 'connected' && variablesStore.isLoaded);
 </script>
 
 <template>
@@ -51,7 +56,8 @@ const loadError = computed(() => variablesStore.loadError ?? historyStore.loadEr
         <h1 class="text-3xl font-bold text-highlighted">Dashboard</h1>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <DemoSimulationButton v-if="isDemoMode" :disabled="!canSimulate" />
         <ConnectionBadge :status="status" />
         <UColorModeButton />
       </div>
@@ -96,7 +102,7 @@ const loadError = computed(() => variablesStore.loadError ?? historyStore.loadEr
         <USkeleton v-else class="h-96" />
       </UCard>
 
-<StationsOverview :stations="stationsStore.stations" :online-ids="onlineStationIds" />
+      <StationsOverview :stations="stationsStore.stations" :online-ids="onlineStationIds" />
     </section>
 
     <UCard>

@@ -1,7 +1,8 @@
 import { parseArgs } from "node:util";
 import { io, type Socket } from "socket.io-client";
 import {
-  roundToStepPrecision,
+  nextSimulatedValue,
+  SIMULATED_STATION_FIRST_ID,
   STATION_ID_MAX,
   type ClientToServerEvents,
   type ServerToClientEvents,
@@ -18,7 +19,7 @@ const { values: args } = parseArgs({
   options: {
     url: { type: "string", default: "http://localhost:3000" },
     stations: { type: "string", default: "3" },
-    "first-id": { type: "string", default: "101" },
+    "first-id": { type: "string", default: String(SIMULATED_STATION_FIRST_ID) },
     interval: { type: "string", default: "4000" },
   },
 });
@@ -58,17 +59,6 @@ async function loadVariables() {
   }
 }
 
-/** Random walk that drifts back towards the middle of the allowed range. */
-function nextValue({ min, max, step, value }: VariableDto): number {
-  const middle = (min + max) / 2;
-  const upProbability = 0.5 + ((middle - value) / (max - min)) * 0.8;
-  const direction = Math.random() < upProbability ? 1 : -1;
-  const steps = 1 + Math.floor(Math.random() * 3);
-  const candidate = value + direction * steps * step;
-
-  return roundToStepPrecision(Math.min(max, Math.max(min, candidate)), step);
-}
-
 function pickRandomVariable(): VariableDto | undefined {
   const list = [...variables.values()];
   return list[Math.floor(Math.random() * list.length)];
@@ -88,7 +78,7 @@ function startMachine(stationId: number): Machine {
       return;
     }
 
-    const value = nextValue(variable);
+    const value = nextSimulatedValue(variable);
 
     try {
       const response = await socket
